@@ -122,13 +122,13 @@ card('clyde-exchange', { rank: 'A', suit: 'spade', colour: C.cyan, title: 'Clyde
   art: () => { const [[a, ax], [b, bx]] = depth(); return `<rect width="840" height="360" fill="#0c1a22"/><path stroke="#fff" stroke-opacity=".07" stroke-width="2" d="${range(5).map(i => `M0 ${60 + i * 66}H840`).join('')}"/>
 <g class="l" style="transform-origin:0 360px"><path fill="${C.cyan}" fill-opacity=".28" d="${a}V360Z"/><path fill="none" stroke="${C.cyan}" stroke-width="5" stroke-linejoin="round" d="${a}"/></g><g class="r" style="transform-origin:0 360px"><path fill="${C.magenta}" fill-opacity=".28" d="${b}V360Z"/><path fill="none" stroke="${C.magenta}" stroke-width="5" stroke-linejoin="round" d="${b}"/></g><path class="p" stroke="${C.vellum}" stroke-width="3" stroke-dasharray="4 9" d="M440 40V360"/>` } })
 
-card('dsa-command-center', { rank: 'K', suit: 'club', colour: '#E3BC3F', title: 'DSA Command Center', lines: ['Tests whether you can solve problems', 'you haven’t seen, without help.'], stack: 'TypeScript, React, Postgres',
+card('dsa-command-center', { rank: '10', suit: 'club', colour: '#E3BC3F', title: 'DSA Command Center', lines: ['Tests whether you can solve problems', 'you haven’t seen, without help.'], stack: 'TypeScript, React, Postgres',
   css: '.n{animation:n 7s ease-in-out infinite}@keyframes n{0%,100%{fill:#3a2c12}8%,55%{fill:#ffd95e}70%{fill:#3a2c12}}',
   art: () => { // binary tree lit in breadth-first order
     const pos = [[455, 58], [265, 146], [645, 146], [165, 234], [365, 234], [545, 234], [745, 234], ...range(8).map(i => [[165, 365, 545, 745][i >> 1] + (i % 2 ? 46 : -46), 318])]
     return `<rect width="840" height="360" fill="#1f170a"/><path stroke="#a5842a" stroke-width="4" d="${pos.slice(1).map((p, i) => line(...pos[i >> 1], ...p)).join('')}"/>` + pos.map(([x, y], i) => `<circle class="n" style="animation-delay:${r(i * .28)}s" cx="${x}" cy="${y}" r="${i < 7 ? 22 : 17}" fill="${i < 9 ? '#ffd95e' : '#3a2c12'}" stroke="#E3BC3F" stroke-width="4"/>`).join('') } })
 
-card('uniwise', { rank: 'Q', suit: 'heart', colour: '#FF5C9F', title: 'Uniwise', lines: ['Finds the student room and commute', 'that fit your budget. GUTS Hackathon 2026.'], stack: 'Python, FastAPI, Next.js',
+card('uniwise', { rank: '9', suit: 'heart', colour: '#FF5C9F', title: 'Uniwise', lines: ['Finds the student room and commute', 'that fit your budget. GUTS Hackathon 2026.'], stack: 'Python, FastAPI, Next.js',
   css: '.go{stroke-dasharray:14 14;animation:go 1.6s linear infinite}@keyframes go{to{stroke-dashoffset:-28}}',
   art: c => { const rnd = seeded(23); const route = 'M232 322H330Q352 322 352 300V236Q352 214 374 214H520Q542 214 542 236V300Q542 322 564 322H640'
     return `<rect width="840" height="360" fill="#260f24"/><circle cx="700" cy="120" r="170" fill="#3a1535"/>
@@ -136,7 +136,7 @@ card('uniwise', { rank: 'Q', suit: 'heart', colour: '#FF5C9F', title: 'Uniwise',
 <path fill="#4a2050" d="M600 344V250h48v94zM752 344V250h48v94z"/><path fill="#64306a" d="M656 344V160h-7v-46l9-24 9 24v18h8L700 34l25 98h8v-18l9-24 9 24v46h-7V344Z"/><path fill="#7d4183" d="M656 344V160h-7v-46l9-24 9 24v18h8L700 34V344Z"/><circle cx="700" cy="190" r="17" fill="#ffdf9e"/><path stroke="#3a2415" stroke-width="3" fill="none" d="M700 190v-11M700 190l8 5"/><path fill="#ffb45e" d="M680 270v-40q8-15 15 0v40zM706 270v-40q8-15 15 0v40zM684 344v-34q16-24 32 0v34z"/>
 <path stroke="#160812" stroke-width="32" d="M0 360H840"/><path fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="16" d="${route}"/><path class="go" fill="none" stroke="${c}" stroke-width="6" d="${route}"/><circle cx="232" cy="322" r="11" fill="${C.vellum}"/><circle cx="640" cy="322" r="11" fill="${C.vellum}"/>` } })
 
-card('neon-archive', { rank: 'J', suit: 'diamond', colour: C.signal, title: 'Neon Archive', lines: ['Windows 11, driven from the keyboard.', 'Every mode is a game with a clock.'], stack: 'PowerShell, AutoHotkey, JavaScript',
+card('neon-archive', { rank: '8', suit: 'diamond', colour: C.signal, title: 'Neon Archive', lines: ['Windows 11, driven from the keyboard.', 'Every mode is a game with a clock.'], stack: 'PowerShell, AutoHotkey, JavaScript',
   css: '.s{animation:s 6s ease-in-out infinite}@keyframes s{50%{transform:translateY(16px)}}.k{animation:k 4s ease-in-out infinite}@keyframes k{50%{opacity:.7}}',
   art: c => { const rnd = seeded(11); // street in one-point perspective
     const block = (x0, x1, t0, t1, f) => `<path fill="${f}" d="M${x0} ${t0}L${x1} ${t1}V262L${x0} 360Z"/>`
@@ -163,7 +163,7 @@ card('neon-archive', { rank: 'J', suit: 'diamond', colour: C.signal, title: 'Neo
 }
 
 /* ---------- Private projects ---------- */
-card('papertrader', { rank: '10', suit: 'spade', colour: '#9CCB8D', title: 'PaperTrader', lines: ['A team of bots that research, plan and', 'place trades, using pretend money.'], stack: 'Python, FastAPI, React', closed: true,
+card('papertrader', { rank: 'K', suit: 'club', colour: '#9CCB8D', title: 'PaperTrader', lines: ['A team of bots that research, plan and', 'place trades, using pretend money.'], stack: 'Python, FastAPI, React', closed: true,
   css: '.t{stroke-dasharray:1100;animation:t 8s ease-in-out infinite}@keyframes t{0%{stroke-dashoffset:1100}55%,100%{stroke-dashoffset:0}}',
   art: c => { // candles with a trailing stop underneath that only ever rises
     const rnd = seeded(8); let p = 290, stop = 340, trail = '', out = ''
@@ -172,7 +172,22 @@ card('papertrader', { rank: '10', suit: 'spade', colour: '#9CCB8D', title: 'Pape
       stop = Math.min(stop, Math.min(o, p) + 78); trail += (i ? 'V' + r(stop) : 'M138 ' + r(stop)) + 'H' + (x + 20) })
     return `<rect width="840" height="360" fill="#101c14"/><path stroke="#fff" stroke-opacity=".06" stroke-width="2" d="${range(5).map(i => 'M0 ' + (60 + i * 66) + 'H840').join('')}"/>${out}<path class="t" fill="none" stroke="${C.vellum}" stroke-width="4" d="${trail}"/>` } })
 
-card('glasgow-case-files', { rank: '9', suit: 'heart', colour: '#FF8A5C', title: 'Glasgow Case Files', lines: ['A 3D map of Glasgow that follows public', 'money and empty land, with sources.'], stack: 'TypeScript, MapLibre, Python', closed: true,
+card('orbit', { rank: 'Q', suit: 'heart', colour: '#B79CFF', title: 'Orbit', lines: ['Share a post or screenshot from your', 'phone and it becomes a dated plan.'], stack: 'Python, FastAPI, React', closed: true,
+  css: '.d{animation:d 5s ease-in-out infinite}@keyframes d{0%,12%{transform:translate(-268px,60px) rotate(-9deg);opacity:0}25%{opacity:1}60%,100%{transform:none;opacity:1}}',
+  art: c => { // a phone sends a card into the week
+    const tones = [C.cyan, '#E3BC3F', '#FF5C9F', '#8DB580'], rnd = seeded(12), cell = (x, y) => [356 + x * 88, 100 + y * 82]
+    const grid = range(15).map(i => { const [x, y] = cell(i % 5, Math.floor(i / 5)); return '<rect x="' + x + '" y="' + y + '" width="78" height="72" rx="9" fill="#2b2148"/>' + (i !== 7 && rnd() < .5 ? '<rect x="' + (x + 10) + '" y="' + (y + 40) + '" width="' + r(26 + rnd() * 32) + '" height="12" rx="6" fill="' + tones[Math.floor(rnd() * 4)] + '"/>' : '') }).join(''), [hx, hy] = cell(2, 1)
+    return '<rect width="840" height="360" fill="#171029"/>' + grid + '<g transform="rotate(-9 210 210)"><rect x="140" y="82" width="140" height="262" rx="22" fill="#0c0816" stroke="' + c + '" stroke-width="5"/><rect x="154" y="106" width="112" height="112" rx="8" fill="#6d4fc0"/><path fill="#b79cff" d="M154 218l38-52 26 32 16-18 32 38z"/><circle cx="236" cy="132" r="11" fill="#ffdf9e"/><path stroke="#5b4a8c" stroke-width="8" stroke-linecap="round" d="M160 242h96M160 264h64"/><rect x="160" y="286" width="100" height="30" rx="15" fill="' + c + '"/></g>'
+      + '<g class="d" style="transform-origin:' + (hx + 39) + 'px ' + (hy + 36) + 'px"><rect x="' + hx + '" y="' + hy + '" width="78" height="72" rx="9" fill="' + c + '"/><path stroke="#2a1b52" stroke-width="7" stroke-linecap="round" d="M' + (hx + 16) + ' ' + (hy + 26) + 'h46M' + (hx + 16) + ' ' + (hy + 46) + 'h28"/></g>' } })
+
+card('jarvis', { rank: 'J', suit: 'diamond', colour: C.signal, title: 'J.A.R.V.I.S.', lines: ['A sci-fi dashboard with AI agents for', 'study, research and coding.'], stack: 'TypeScript, React, Node', closed: true,
+  css: '.a{animation:a 14s linear infinite}.z{animation:a 9s linear infinite reverse}@keyframes a{to{transform:rotate(360deg)}}.e{animation:e 2.6s ease-in-out infinite}@keyframes e{50%{opacity:.45}}',
+  art: c => { // reactor
+    const ticks = range(60).map(i => { const t = i * Math.PI / 30, q = i % 5 ? 146 : 138; return line(q * Math.cos(t), q * Math.sin(t), 154 * Math.cos(t), 154 * Math.sin(t)) }).join('')
+    const bars = side => range(5).map(i => '<rect x="' + (side < 0 ? 128 : 634) + '" y="' + (158 + i * 34) + '" width="' + [92, 58, 78, 40, 66][side < 0 ? i : 4 - i] + '" height="10" rx="5" fill="' + c + '" opacity="' + r(.75 - i * .11) + '"/>').join('')
+    return '<rect width="840" height="360" fill="#1d0a10"/>' + bars(-1) + bars(1) + '<g transform="translate(420 182)" fill="none" stroke="' + c + '"><path stroke-width="3" stroke-opacity=".7" d="' + ticks + '"/><circle class="a" r="122" stroke-width="9" stroke-dasharray="150 42 60 131.5"/><circle class="z" r="98" stroke-width="4" stroke-dasharray="92 30 40 43.3"/><circle r="74" stroke-width="16" stroke-opacity=".3"/><circle r="74" stroke-width="16" stroke-dasharray="40 6.5" stroke-opacity=".9"/><circle class="e" r="46" fill="#ff8d96" stroke="none"/><circle r="27" fill="#fff1ee" stroke="none"/></g>' } })
+
+card('glasgow-case-files', { rank: '7', suit: 'spade', colour: '#FF8A5C', title: 'Glasgow Case Files', lines: ['A 3D map of Glasgow that follows public', 'money and empty land, with sources.'], stack: 'TypeScript, MapLibre, Python', closed: true,
   css: '.g{animation:g 4s ease-in-out infinite}@keyframes g{50%{opacity:.35}}',
   art: c => { // isometric blocks around lit, empty plots
     const rnd = seeded(31), iso = (x, y, z = 0) => [420 + (x - y) * 46, 40 + (x + y) * 23 - z], poly = (pts, f, e = '') => `<path fill="${f}" ${e} d="M${pts.map(q => q.map(r).join(' ')).join('L')}Z"/>`
@@ -183,13 +198,13 @@ card('glasgow-case-files', { rank: '9', suit: 'heart', colour: '#FF8A5C', title:
       out += poly([iso(x + a, y + b), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#4a2433') + poly([iso(x + b, y + a), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + b, y + a, h)], '#321826') + poly([iso(x + a, y + a, h), iso(x + b, y + a, h), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#75394a') }
     return '<rect width="840" height="360" fill="#1d0f18"/>' + out + pins } })
 
-card('chess-hub', { rank: '8', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node', closed: true,
+card('chess-hub', { rank: '6', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node', closed: true,
   css: '.m{stroke-dasharray:16 14;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-30}}',
   art: c => { const S = 120, man = (k, x, y, w) => `<path transform="translate(${x * S + 4} ${y * S + 2}) scale(1.4)" fill="${w ? '#FFF8E8' : '#120c1c'}" stroke="${w ? '#120c1c' : '#cbb8ff'}" stroke-width="2.2" stroke-linejoin="round" d="${piece[k]}"/>`
     return '<rect width="840" height="360" fill="#3a2b63"/>' + range(21).map(i => (i % 7 + Math.floor(i / 7)) % 2 ? '' : `<rect x="${i % 7 * S}" y="${Math.floor(i / 7) * S}" width="${S}" height="${S}" fill="#241a40"/>`).join('')
       + `<path stroke="${c}" stroke-opacity=".3" stroke-width="22" stroke-linecap="round" d="M300 300L540 60"/><path class="m" stroke="${c}" stroke-width="7" d="M300 300L540 60"/>` + man('b', 2, 2, 1) + man('r', 4, 0, 0) + man('p', 5, 1, 0) + man('p', 3, 0, 0) + man('k', 6, 2, 1) + man('p', 1, 1, 1) } })
 
-card('smart-dj', { rank: '7', suit: 'diamond', colour: '#4FD8F0', title: 'Smart DJ', lines: ['Listens to my music, picks a next song', 'that fits, and mixes into it.'], stack: 'Python, PyTorch, Demucs', closed: true,
+card('smart-dj', { rank: '5', suit: 'diamond', colour: '#4FD8F0', title: 'Smart DJ', lines: ['Listens to my music, picks a next song', 'that fits, and mixes into it.'], stack: 'Python, PyTorch, Demucs', closed: true,
   css: '.w{animation:w 1.1s ease-in-out infinite alternate}@keyframes w{to{transform:scaleY(.55)}}',
   art: c => { const rnd = seeded(5), wave = (y, col, gain) => range(52).map(i => { if (i < 6 && y < 200) return ''; const h = Math.max(5, (14 + rnd() * 92) * gain(i / 51)); return `<rect class="w" style="transform-origin:0 ${y}px;animation-delay:-${r(rnd() * 2)}s" x="${8 + i * 16}" y="${r(y - h / 2)}" width="9" height="${r(h)}" rx="4.5" fill="${col}"/>` }).join('')
     const ease = t => Math.min(1, Math.max(0, (t - .3) / .4))
