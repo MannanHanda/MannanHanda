@@ -1,0 +1,213 @@
+// Draws every image on the profile. Run: npm install && npm run build
+// Text is converted to outlines, because GitHub does not load web fonts inside images.
+import fs from 'node:fs'
+import opentype from 'opentype.js'
+
+const font = p => { const b = fs.readFileSync(`node_modules/@fontsource/${p}.woff`); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)) }
+const serif = font('eb-garamond/files/eb-garamond-latin-500-italic')
+const roman = font('eb-garamond/files/eb-garamond-latin-500-normal')
+const mono = font('jetbrains-mono/files/jetbrains-mono-latin-500-normal')
+
+// Neon Archive palette
+const C = { ink: '#0E0B10', leather: '#1C1518', spine: '#2A2024', oxblood: '#6E1F2B', vellum: '#E8DCC4', parchment: '#B8AC96', brass: '#C9A227', cyan: '#2DE2E6', magenta: '#FF2E88', signal: '#FF4655' }
+
+const r = n => Math.round(n * 10) / 10
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647
+const range = n => [...Array(n).keys()]
+const text = (f, str, size, x, y, fill, extra = '') => `<path fill="${fill}" ${extra} d="${f.getPath(str, x, y, size).toPathData(1)}"/>`
+const line = (x1, y1, x2, y2) => `M${r(x1)} ${r(y1)}L${r(x2)} ${r(y2)}`
+const svg = (w, h, title, css, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title><style>${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${body}</svg>`
+const save = (name, s) => { fs.writeFileSync(`assets/${name}.svg`, s); console.log(name, (s.length / 1024).toFixed(0) + ' KB') }
+
+/* ---------- Banner: the Clyde at night, seen from the south bank ---------- */
+function banner() {
+  const W = 1680, H = 760, Q = 560 // Q is the quayside
+  const rnd = seeded(42)
+
+  const windows = (x, y, cols, rows, dx, dy, w, h, colour, chance = .5) => range(cols * rows).map(i => rnd() < chance
+    ? `<rect x="${r(x + (i % cols) * dx)}" y="${r(y + Math.floor(i / cols) * dy)}" width="${w}" height="${h}" fill="${colour}" opacity="${r(.35 + rnd() * .6)}"${rnd() < .12 ? ` class="f" style="animation-delay:-${r(rnd() * 9)}s"` : ''}/>` : '').join('')
+
+  // far hillside of tenements
+  let far = `M0 ${Q}`, x = 0
+  while (x < W) { const w = 46 + rnd() * 60, t = 462 - 34 * Math.sin(x / W * Math.PI) - rnd() * 26; far += `V${r(t)}h${r(w * .2)}v-12h9v12H${r(x + w)}`; x += w }
+  far += `V${Q}Z`
+
+  // sandstone tenements along the quay
+  const tenement = (x, w, h, lit) => { const t = Q - h, cols = Math.floor((w - 20) / 24)
+    return `<path fill="#1a121c" d="M${x} ${Q}V${t}h${w * .15}v-20h22v20h${w * .5}v-20h22v20H${x + w}V${Q}Z"/><path stroke="${lit}" stroke-opacity=".5" stroke-width="2" fill="none" d="M${x} ${t}H${x + w}"/>` + windows(x + 14, t + 18, cols, Math.floor((h - 30) / 34), 24, 34, 11, 19, '#ffcf87', .48) }
+
+  // University of Glasgow tower on Gilmorehill
+  const tower = `<g transform="translate(545 ${Q * .2}) scale(.8)"><path fill="#21162a" d="M-120 ${Q}V452h26v-24l10-20 10 20v24h34V${Q}ZM40 ${Q}V452h34v-24l10-20 10 20v24h26V${Q}Z"/>
+<path fill="#2a1c33" d="M-34 ${Q}V372h-5v-40l6-18 6 18v16h7L0 262 20 348h7v-16l6-18 6 18v40h-5V${Q}Z"/>
+<path fill="none" stroke="${C.cyan}" stroke-width="2.5" stroke-opacity=".75" d="M-34 ${Q}V372h-5v-40l6-18 6 18v16h7L0 262"/>
+<path stroke="${C.cyan}" stroke-width="2" d="M0 262v-20"/><path fill="#0e0b10" d="M-9 340l9-44 9 44z" opacity=".7"/>
+<circle cy="398" r="13" fill="#ffdf9e"/><path stroke="#3a2415" stroke-width="2.5" fill="none" d="M0 398v-9M0 398l6 4"/>
+<path fill="#ffcf87" opacity=".85" d="M-15 470v-34q7-14 11 0v34zM4 470v-34q7-14 11 0v34zM-15 522v-30h11v30zM4 522v-30h11v30z"/></g>`
+
+  // SEC Armadillo
+  const shells = [[0, 118], [58, 132], [122, 122], [184, 98], [240, 68]]
+  const armadillo = `<g transform="translate(150 0)">` + shells.map(([sx, h], i) => {
+    const d = `M${sx} ${Q}C${sx + 4} ${Q - h * .72} ${sx + 46} ${Q - h} ${sx + 96} ${Q - h}C${sx + 118} ${Q - h * .7} ${sx + 124} ${Q - h * .3} ${sx + 122} ${Q}Z`
+    return `<path fill="url(#shell)" d="${d}"/><path fill="none" stroke="${C.cyan}" stroke-width="3" stroke-opacity="${.95 - i * .1}" d="M${sx} ${Q}C${sx + 4} ${Q - h * .72} ${sx + 46} ${Q - h} ${sx + 96} ${Q - h}"/><path fill="none" stroke="#8feef0" stroke-opacity=".22" stroke-width="1.5" d="M${sx + 28} ${Q}C${sx + 30} ${Q - h * .6} ${sx + 62} ${Q - h * .86} ${sx + 101} ${Q - h * .9}M${sx + 62} ${Q}C${sx + 62} ${Q - h * .5} ${sx + 84} ${Q - h * .7} ${sx + 110} ${Q - h * .72}"/>` }).join('') + `</g>`
+
+  // OVO Hydro
+  const hydro = `<g transform="translate(870 0)"><path fill="url(#hydro)" d="M-136 ${Q}V486Q-136 474-122 470L-70 442Q0 420 70 442L122 470Q136 474 136 486V${Q}Z"/>
+<path fill="none" stroke="#ff9cc6" stroke-opacity=".55" stroke-width="2" d="M-136 486Q0 462 136 486M-136 522Q0 502 136 522${range(9).map(i => { const a = -108 + i * 27; return `M${a} ${Q}V${r(478 + Math.abs(a) * .06)}L${r(a * .6)} ${r(434 + Math.abs(a) * .1)}` }).join('')}"/>
+<path fill="none" stroke="#ffd0e4" stroke-width="3" d="M-122 470L-70 442Q0 420 70 442L122 470"/></g>`
+
+  // Finnieston Crane
+  const legs = range(6).map(i => { const a = 252 + i * 51, b = a + 51, s = v => 27 + (v - 252) * .055; return line(-s(a), a, s(b), b) + line(s(a), a, -s(b), b) + line(-s(b), b, s(b), b) }).join('')
+  const jib = range(16).map(i => { const a = -250 + i * 26; return `M${a} 236L${a + 13} ${i < 5 ? 218 - i * 3 : 202}L${a + 26} 236` }).join('')
+  const crane = `<g transform="translate(1205 ${Q * .2}) scale(.8)"><path fill="#170f1a" d="M-28 252L-45 ${Q}H45L28 252Z"/><g fill="none" stroke="#d9a3b8" stroke-width="3">
+<path stroke-width="5" d="M-27 250L-44 ${Q}M27 250L44 ${Q}"/><path stroke-opacity=".6" stroke-width="2.5" d="${legs}"/>
+<path stroke-width="5" d="M-250 236H166M-237 218L-120 202H166V236"/><path stroke-opacity=".7" stroke-width="2" d="${jib}"/><path stroke-width="4" d="M-60 202L0 160 90 202M0 160V236"/></g>
+<rect x="96" y="238" width="66" height="32" fill="#2b1826" stroke="#d9a3b8" stroke-width="3"/><rect x="-24" y="238" width="48" height="24" fill="#ffcf87"/>
+<path stroke="#d9a3b8" stroke-width="2" d="M-196 236V330"/><path fill="#d9a3b8" d="M-204 330h16v12h-16z"/>
+<g fill="${C.signal}"><circle cy="154" r="6" class="b"/><circle cx="-250" cy="230" r="5" class="b"/></g></g>`
+
+  // Clyde Arc
+  const arc = t => { const p = [[1330, Q - 14], [1390, 330], [1600, 330], [1720, Q - 14]], u = 1 - t; return [0, 1].map(k => u ** 3 * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t ** 3 * p[3][k]) }
+  const bridge = `<path fill="none" stroke="${C.magenta}" stroke-opacity=".25" stroke-width="22" d="M1330 ${Q - 14}C1390 330 1600 330 1720 ${Q - 14}"/><path fill="none" stroke="#ff8dbb" stroke-width="7" d="M1330 ${Q - 14}C1390 330 1600 330 1720 ${Q - 14}"/>
+<path stroke="#ff8dbb" stroke-opacity=".6" stroke-width="2" d="${range(13).map(i => { const [a, b] = arc(.08 + i * .068); return line(a, b, a + 7, Q - 14) }).join('')}"/><path fill="#2a1626" d="M1290 ${Q - 18}H1680V${Q - 4}H1290Z"/><path stroke="#ffcf87" stroke-width="3" stroke-dasharray="3 21" d="M1296 ${Q - 20}H1680"/>`
+
+  const city = `<path fill="#1d1430" d="${far}"/>` + windows(10, 482, 92, 2, 18, 26, 5, 8, '#e7a867', .22) + tower + tenement(-10, 150, 118, C.cyan) + tenement(425, 78, 92, C.cyan) + tenement(610, 118, 104, C.magenta) + tenement(1024, 118, 110, C.magenta) + tenement(1250, 64, 86, C.magenta) + armadillo + hydro + bridge + crane
+
+  // the river as an order book: cyan bids on the left, magenta asks on the right
+  const book = range(9).map(i => { const y = Q + 26 + i * 19, mid = 800 + Math.sin(i * 1.3) * 22, a = 90 + rnd() * 130 + i * 44, b = 90 + rnd() * 130 + i * 44, h = 3 + i * .45, o = r(.75 - i * .045)
+    return `<g opacity="${o}"><rect class="q" style="transform-origin:${r(mid - 16)}px 0;animation-delay:-${r(rnd() * 7)}s" x="${r(mid - 16 - a)}" y="${y}" width="${r(a)}" height="${r(h)}" rx="${r(h / 2)}" fill="${C.cyan}"/><rect class="q" style="transform-origin:${r(mid + 16)}px 0;animation-delay:-${r(rnd() * 7)}s" x="${r(mid + 16)}" y="${y}" width="${r(b)}" height="${r(h)}" rx="${r(h / 2)}" fill="${C.magenta}"/></g>` }).join('')
+  const ripples = range(70).map(() => { const y = Q + 12 + rnd() ** 1.3 * 185; return line(rnd() * W, y, 0, y).replace(/L.*/, `h${r(20 + rnd() * 90)}`) }).join('')
+  const rain = range(80).map(() => `M${r(rnd() * (W + 100))} ${r(rnd() * H)}l-7 30`).join('')
+
+  const css = `.f{animation:f 9s steps(1) infinite}@keyframes f{0%,82%{opacity:.85}83%,95%{opacity:.08}}.b{animation:b 2.4s ease-in-out infinite}@keyframes b{50%{opacity:.15}}.q{animation:q 7s ease-in-out infinite}@keyframes q{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.72)}65%{transform:scaleX(1.18)}}.rain{animation:rain 1.5s linear infinite}@keyframes rain{to{transform:translate(-177px,${H}px)}}`
+  save('banner', svg(W, H, 'Mannan Handa. Computing Science, University of Glasgow.', css, `<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0E0B10"/><stop offset=".55" stop-color="#23123a"/><stop offset="1" stop-color="#7a2458"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#2b1436"/><stop offset="1" stop-color="#0E0B10"/></linearGradient>
+<linearGradient id="shell" x2="1"><stop stop-color="#2f6f86"/><stop offset="1" stop-color="#151326"/></linearGradient>
+<linearGradient id="hydro" x2="0" y2="1"><stop stop-color="#ff5c9f"/><stop offset="1" stop-color="#8a1f5a"/></linearGradient>
+<clipPath id="c"><rect width="${W}" height="${H}" rx="28"/></clipPath><clipPath id="w"><rect y="${Q}" width="${W}" height="${H - Q}"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="${W}" height="${Q}" fill="url(#sky)"/><g id="city">${city}</g>
+<rect y="${Q}" width="${W}" height="${H - Q}" fill="url(#water)"/><g clip-path="url(#w)"><use href="#city" transform="translate(0 ${Q * 1.62}) scale(1 -.62)" opacity=".26"/></g>
+<path stroke="#0E0B10" stroke-opacity=".55" stroke-width="4" d="${ripples}"/>${book}<path fill="#0E0B10" d="M0 ${Q - 4}h${W}v8H0z"/>
+<g class="rain"><path stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/><path transform="translate(177 ${-H})" stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/></g>
+${text(serif, 'Mannan Handa', 160, 84, 190, C.vellum)}${text(roman, 'Computing Science, University of Glasgow', 47, 90, 262, C.vellum, 'opacity=".9"')}</g>`))
+}
+
+/* ---------- Project cards ---------- */
+const pips = {
+  spade: 'M0-17C7-7 17-2 17 7A8 8 0 0 1 3 11Q4 17 8 19H-8Q-4 17-3 11A8 8 0 0 1-17 7C-17-2-7-7 0-17Z',
+  heart: 'M0 18C-7 8-18 2-18-7A9 9 0 0 1 0-10 9 9 0 0 1 18-7C18 2 7 8 0 18Z',
+  diamond: 'M0-20L14 0 0 20-14 0Z',
+  club: 'M-8 19Q-4 17-3 9A8.5 8.5 0 1 1-8-4 8.5 8.5 0 1 1 8-4 8.5 8.5 0 1 1 3 9Q4 17 8 19Z',
+}
+const piece = {
+  k: 'M37 8h6v7h7v6h-7v8q17-10 25 3 5 13-11 27H23Q7 45 12 32q8-13 25-3v-8h-7v-6h7zM22 63h36v8H22z',
+  r: 'M18 12h11v8h6v-8h10v8h6v-8h11v18l-8 6v18l7 8H19l7-8V36l-8-6zM15 64h50v8H15z',
+  b: 'M40 8a5 5 0 0 1 4 8q16 13 12 27-3 8-9 11l3 8H30l3-8q-6-3-9-11-4-14 12-27a5 5 0 0 1 4-8zM18 64h44v8H18z',
+  p: 'M40 16a12 12 0 0 1 8 21q9 7 10 24H22q1-17 10-24a12 12 0 0 1 8-21zM18 63h44v8H18z',
+}
+function card(name, { rank, suit, colour, title, lines, stack, css = '', art, closed }) {
+  const W = 840, H = 620
+  save(name, svg(W, H, `${title}. ${lines.join(' ')} ${stack}.`, css, `<defs><clipPath id="c"><rect width="${W}" height="${H}" rx="30"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="${C.ink}"/>${art(colour)}${closed ? `<rect x="668" y="26" width="146" height="48" rx="24" fill="${C.ink}" fill-opacity=".85"/>${text(roman, 'Private', 32, 696, 60, C.vellum)}` : ''}
+<rect y="360" width="${W}" height="260" fill="${C.leather}"/>${text(roman, rank, 62, 34, 70, C.vellum)}<path fill="${colour}" transform="translate(51 104) scale(1.15)" d="${pips[suit]}"/>
+${text(serif, title, 66, 40, 436, C.vellum)}${lines.map((l, i) => text(roman, l, 34, 42, 490 + i * 40, C.vellum, 'opacity=".88"')).join('')}${text(mono, stack, 25, 42, 586, colour)}</g><rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="29" fill="none" stroke="${colour}" stroke-opacity=".55" stroke-width="3"/>`))
+}
+
+const depth = () => { // cumulative order book, bids and asks
+  const rnd = seeded(7), side = dir => { let y = 344, x = 440 + dir * 14, d = `M${x} 360V${y}`; while (dir < 0 ? x > 0 : x < 840) { x += dir * (16 + rnd() * 26); y -= 5 + rnd() * 21; d += `H${r(x)}V${r(Math.max(y, 78))}` } return [d, x] }
+  return [-1, 1].map(side)
+}
+
+card('clyde-exchange', { rank: 'A', suit: 'spade', colour: C.cyan, title: 'Clyde Exchange', lines: ['A stock exchange simulator, where bots', 'trade against each other all day.'], stack: 'Java 21, Spring Boot, React',
+  css: '.l{animation:l 5s ease-in-out infinite}.r{animation:l 5s ease-in-out -2.2s infinite}@keyframes l{50%{transform:scaleY(.88)}}.p{animation:p 5s ease-in-out infinite}@keyframes p{25%{transform:translateX(-7px)}70%{transform:translateX(8px)}}',
+  art: () => { const [[a, ax], [b, bx]] = depth(); return `<rect width="840" height="360" fill="#0c1a22"/><path stroke="#fff" stroke-opacity=".07" stroke-width="2" d="${range(5).map(i => `M0 ${60 + i * 66}H840`).join('')}"/>
+<g class="l" style="transform-origin:0 360px"><path fill="${C.cyan}" fill-opacity=".28" d="${a}V360Z"/><path fill="none" stroke="${C.cyan}" stroke-width="5" stroke-linejoin="round" d="${a}"/></g><g class="r" style="transform-origin:0 360px"><path fill="${C.magenta}" fill-opacity=".28" d="${b}V360Z"/><path fill="none" stroke="${C.magenta}" stroke-width="5" stroke-linejoin="round" d="${b}"/></g><path class="p" stroke="${C.vellum}" stroke-width="3" stroke-dasharray="4 9" d="M440 40V360"/>` } })
+
+card('dsa-command-center', { rank: 'K', suit: 'club', colour: '#E3BC3F', title: 'DSA Command Center', lines: ['Tests whether you can solve problems', 'you haven’t seen, without help.'], stack: 'TypeScript, React, Postgres',
+  css: '.n{animation:n 7s ease-in-out infinite}@keyframes n{0%,100%{fill:#3a2c12}8%,55%{fill:#ffd95e}70%{fill:#3a2c12}}',
+  art: () => { // binary tree lit in breadth-first order
+    const pos = [[455, 58], [265, 146], [645, 146], [165, 234], [365, 234], [545, 234], [745, 234], ...range(8).map(i => [[165, 365, 545, 745][i >> 1] + (i % 2 ? 46 : -46), 318])]
+    return `<rect width="840" height="360" fill="#1f170a"/><path stroke="#a5842a" stroke-width="4" d="${pos.slice(1).map((p, i) => line(...pos[i >> 1], ...p)).join('')}"/>` + pos.map(([x, y], i) => `<circle class="n" style="animation-delay:${r(i * .28)}s" cx="${x}" cy="${y}" r="${i < 7 ? 22 : 17}" fill="${i < 9 ? '#ffd95e' : '#3a2c12'}" stroke="#E3BC3F" stroke-width="4"/>`).join('') } })
+
+card('uniwise', { rank: 'Q', suit: 'heart', colour: '#FF5C9F', title: 'Uniwise', lines: ['Finds the student room and commute', 'that fit your budget. GUTS Hackathon 2026.'], stack: 'Python, FastAPI, Next.js',
+  css: '.go{stroke-dasharray:14 14;animation:go 1.6s linear infinite}@keyframes go{to{stroke-dashoffset:-28}}',
+  art: c => { const rnd = seeded(23); const route = 'M232 322H330Q352 322 352 300V236Q352 214 374 214H520Q542 214 542 236V300Q542 322 564 322H640'
+    return `<rect width="840" height="360" fill="#260f24"/><circle cx="700" cy="120" r="170" fill="#3a1535"/>
+<path fill="#5a2440" d="M116 344V120h20V94h24v26h48V94h24v26h20V344Z"/><path fill="#7c3350" d="M116 344V120h34V344Z"/>${range(12).map(i => `<rect x="${134 + (i % 3) * 38}" y="${142 + Math.floor(i / 3) * 46}" width="20" height="30" fill="${i === 7 ? C.vellum : rnd() < .5 ? '#ffb45e' : '#30142a'}"/>`).join('')}
+<path fill="#4a2050" d="M600 344V250h48v94zM752 344V250h48v94z"/><path fill="#64306a" d="M656 344V160h-7v-46l9-24 9 24v18h8L700 34l25 98h8v-18l9-24 9 24v46h-7V344Z"/><path fill="#7d4183" d="M656 344V160h-7v-46l9-24 9 24v18h8L700 34V344Z"/><circle cx="700" cy="190" r="17" fill="#ffdf9e"/><path stroke="#3a2415" stroke-width="3" fill="none" d="M700 190v-11M700 190l8 5"/><path fill="#ffb45e" d="M680 270v-40q8-15 15 0v40zM706 270v-40q8-15 15 0v40zM684 344v-34q16-24 32 0v34z"/>
+<path stroke="#160812" stroke-width="32" d="M0 360H840"/><path fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="16" d="${route}"/><path class="go" fill="none" stroke="${c}" stroke-width="6" d="${route}"/><circle cx="232" cy="322" r="11" fill="${C.vellum}"/><circle cx="640" cy="322" r="11" fill="${C.vellum}"/>` } })
+
+card('neon-archive', { rank: 'J', suit: 'diamond', colour: C.signal, title: 'Neon Archive', lines: ['Windows 11, driven from the keyboard.', 'Every mode is a game with a clock.'], stack: 'PowerShell, AutoHotkey, JavaScript',
+  css: '.s{animation:s 6s ease-in-out infinite}@keyframes s{50%{transform:translateY(16px)}}.k{animation:k 4s ease-in-out infinite}@keyframes k{50%{opacity:.7}}',
+  art: c => { const rnd = seeded(11); // street in one-point perspective
+    const block = (x0, x1, t0, t1, f) => `<path fill="${f}" d="M${x0} ${t0}L${x1} ${t1}V262L${x0} 360Z"/>`
+    // windows sit on the walls: both share the vanishing point (420, 262)
+    const roof = x => x < 150 ? -40 + x * .467 : x < 260 ? 60 + (x - 150) * .545 : 130 + (x - 260) * .657
+    const at = (x, y) => [x, 262 + (y - 262) * (420 - x) / 420]
+    const wins = side => [22, 62, 102, 168, 198, 228, 272, 294, 314].map((x, c) => range(12).map(row => {
+      const w = c < 3 ? 20 : c < 6 ? 15 : 9, y = -150 + row * 40, q = [at(x, y), at(x + w, y), at(x + w, y + 22), at(x, y + 22)]
+      if (q[1][1] < roof(x + w) + 12 || (side < 0 && x < 100 && q[0][1] < 150) || rnd() < .45) return ''
+      return `<path fill="${rnd() < .6 ? '#ffb45e' : side < 0 ? C.cyan : C.magenta}" opacity="${r(.45 + rnd() * .5)}" d="M${q.map(([a, b]) => r(side < 0 ? a : 840 - a) + ' ' + r(b)).join('L')}Z"/>`
+    }).join('')).join('')
+    return `<rect width="840" height="360" fill="#3b1038"/><circle cx="420" cy="262" r="150" fill="#7a1d4a"/>` + block(0, 150, -40, 30, '#1a0d1f') + block(150, 260, 60, 120, '#241129') + block(260, 330, 130, 176, '#33163a') + block(840, 690, -20, 40, '#1a0d1f') + block(690, 580, 40, 110, '#241129') + block(580, 510, 140, 184, '#33163a') + wins(-1) + wins(1) + `<path fill="#120a14" d="M0 360L330 262H510L840 360Z"/><path fill="${c}" opacity=".35" d="M390 360L412 262H428L450 360Z"/>
+<g class="k" transform="translate(420 150)"><rect x="-68" y="-100" width="136" height="190" rx="12" fill="#2a0c18" stroke="${c}" stroke-width="5"/><path fill="${c}" d="M0-56L40-5 0 46-40-5Z"/></g>
+<g class="s" stroke="${c}" stroke-width="5"><path d="M0 236L840 206M0 300L840 286"/><path stroke-opacity=".22" stroke-width="18" d="M0 236L840 206M0 300L840 286"/></g>` } })
+
+/* ---------- Chess problem ---------- */
+{
+  const S = 80, B = S * 8
+
+  const setup = ['Kc8', 'Ra1', 'Pb6', 'ka8', 'bb8', 'pa7', 'pb7']
+  const squares = range(64).map(i => (i % 8 + (i >> 3)) % 2 ? `<rect x="${i % 8 * S}" y="${(i >> 3) * S}" width="${S}" height="${S}" fill="#6E1F2B"/>` : '').join('')
+  const men = setup.map(s => { const white = s[0] === s[0].toUpperCase(), x = (s.charCodeAt(1) - 97) * S, y = (8 - s[2]) * S; return `<path transform="translate(${x} ${y})" fill="${white ? '#FFF8E8' : '#150e14'}" stroke="${white ? '#150e14' : '#FFF8E8'}" stroke-width="2.5" stroke-linejoin="round" d="${piece[s[0].toLowerCase()]}"/>` }).join('')
+  save('chess-problem', svg(B, B, 'Chess problem. White: king c8, rook a1, pawn b6. Black: king a8, bishop b8, pawns a7 and b7. White mates in two.', '', `<defs><clipPath id="c"><rect width="${B}" height="${B}" rx="20"/></clipPath></defs><g clip-path="url(#c)"><rect width="${B}" height="${B}" fill="#b08a72"/>${squares}${men}</g>`))
+}
+
+/* ---------- Private projects ---------- */
+card('papertrader', { rank: '10', suit: 'spade', colour: '#9CCB8D', title: 'PaperTrader', lines: ['A team of bots that research, plan and', 'place trades, using pretend money.'], stack: 'Python, FastAPI, React', closed: true,
+  css: '.t{stroke-dasharray:1100;animation:t 8s ease-in-out infinite}@keyframes t{0%{stroke-dashoffset:1100}55%,100%{stroke-dashoffset:0}}',
+  art: c => { // candles with a trailing stop underneath that only ever rises
+    const rnd = seeded(8); let p = 290, stop = 340, trail = '', out = ''
+    range(17).forEach(i => { const o = p, up = rnd() < .74; p = Math.max(96, p + (up ? -1 : .75) * (12 + rnd() * 26)); const x = 158 + i * 40, hi = Math.min(o, p) - 6 - rnd() * 16, lo = Math.max(o, p) + 6 + rnd() * 16
+      out += `<path stroke="${p < o ? c : '#E8664F'}" stroke-width="3" d="${line(x, hi, x, lo)}"/><rect x="${x - 11}" y="${r(Math.min(o, p))}" width="22" height="${r(Math.max(5, Math.abs(o - p)))}" rx="2" fill="${p < o ? c : '#E8664F'}"/>`
+      stop = Math.min(stop, Math.min(o, p) + 78); trail += (i ? 'V' + r(stop) : 'M138 ' + r(stop)) + 'H' + (x + 20) })
+    return `<rect width="840" height="360" fill="#101c14"/><path stroke="#fff" stroke-opacity=".06" stroke-width="2" d="${range(5).map(i => 'M0 ' + (60 + i * 66) + 'H840').join('')}"/>${out}<path class="t" fill="none" stroke="${C.vellum}" stroke-width="4" d="${trail}"/>` } })
+
+card('glasgow-case-files', { rank: '9', suit: 'heart', colour: '#FF8A5C', title: 'Glasgow Case Files', lines: ['A 3D map of Glasgow that follows public', 'money and empty land, with sources.'], stack: 'TypeScript, MapLibre, Python', closed: true,
+  css: '.g{animation:g 4s ease-in-out infinite}@keyframes g{50%{opacity:.35}}',
+  art: c => { // isometric blocks around lit, empty plots
+    const rnd = seeded(31), iso = (x, y, z = 0) => [420 + (x - y) * 46, 40 + (x + y) * 23 - z], poly = (pts, f, e = '') => `<path fill="${f}" ${e} d="M${pts.map(q => q.map(r).join(' ')).join('L')}Z"/>`
+    const plots = ['6,3', '3,7', '8,1']; let out = '', pins = ''
+    for (let k = 0; k < 24; k++) for (let x = Math.max(0, k - 11); x <= Math.min(11, k); x++) { const y = k - x, a = .1, b = .9
+      if (plots.includes(x + ',' + y)) { const m = iso(x + .5, y + .5); out += poly([iso(x + a, y + a), iso(x + b, y + a), iso(x + b, y + b), iso(x + a, y + b)], c, 'class="g"'); pins += `<path stroke="${c}" stroke-width="4" d="${line(m[0], m[1], m[0], m[1] - 92)}"/><circle cx="${r(m[0])}" cy="${r(m[1] - 98)}" r="13" fill="${C.vellum}" stroke="${c}" stroke-width="5"/>`; continue }
+      const near = plots.some(q => { const [u, v] = q.split(',').map(Number); return x >= u && y >= v && x - u < 2 && y - v < 2 }), h = near ? 8 : 12 + rnd() ** 2 * 64
+      out += poly([iso(x + a, y + b), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#4a2433') + poly([iso(x + b, y + a), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + b, y + a, h)], '#321826') + poly([iso(x + a, y + a, h), iso(x + b, y + a, h), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#75394a') }
+    return '<rect width="840" height="360" fill="#1d0f18"/>' + out + pins } })
+
+card('chess-hub', { rank: '8', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node', closed: true,
+  css: '.m{stroke-dasharray:16 14;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-30}}',
+  art: c => { const S = 120, man = (k, x, y, w) => `<path transform="translate(${x * S + 4} ${y * S + 2}) scale(1.4)" fill="${w ? '#FFF8E8' : '#120c1c'}" stroke="${w ? '#120c1c' : '#cbb8ff'}" stroke-width="2.2" stroke-linejoin="round" d="${piece[k]}"/>`
+    return '<rect width="840" height="360" fill="#3a2b63"/>' + range(21).map(i => (i % 7 + Math.floor(i / 7)) % 2 ? '' : `<rect x="${i % 7 * S}" y="${Math.floor(i / 7) * S}" width="${S}" height="${S}" fill="#241a40"/>`).join('')
+      + `<path stroke="${c}" stroke-opacity=".3" stroke-width="22" stroke-linecap="round" d="M300 300L540 60"/><path class="m" stroke="${c}" stroke-width="7" d="M300 300L540 60"/>` + man('b', 2, 2, 1) + man('r', 4, 0, 0) + man('p', 5, 1, 0) + man('p', 3, 0, 0) + man('k', 6, 2, 1) + man('p', 1, 1, 1) } })
+
+card('smart-dj', { rank: '7', suit: 'diamond', colour: '#4FD8F0', title: 'Smart DJ', lines: ['Listens to my music, picks a next song', 'that fits, and mixes into it.'], stack: 'Python, PyTorch, Demucs', closed: true,
+  css: '.w{animation:w 1.1s ease-in-out infinite alternate}@keyframes w{to{transform:scaleY(.55)}}',
+  art: c => { const rnd = seeded(5), wave = (y, col, gain) => range(52).map(i => { if (i < 6 && y < 200) return ''; const h = Math.max(5, (14 + rnd() * 92) * gain(i / 51)); return `<rect class="w" style="transform-origin:0 ${y}px;animation-delay:-${r(rnd() * 2)}s" x="${8 + i * 16}" y="${r(y - h / 2)}" width="9" height="${r(h)}" rx="4.5" fill="${col}"/>` }).join('')
+    const ease = t => Math.min(1, Math.max(0, (t - .3) / .4))
+    return `<rect width="840" height="360" fill="#0b1a24"/><rect x="252" width="336" height="360" fill="#14303d"/>` + '<g transform="translate(0 6)">' + wave(150, c, t => 1 - ease(t)) + wave(268, C.magenta, ease) + '</g>' + `<path stroke="${C.vellum}" stroke-width="4" d="M420 34V340"/><circle cx="420" cy="34" r="9" fill="${C.vellum}"/>` } })
+
+/* ---------- Mothership: the apps on the Raspberry Pi, drawn like its own orbit map ---------- */
+{
+  const W = 1680, H = 760, X = 1090, Y = 380, rnd = seeded(77)
+  const stars = range(120).map(() => `<circle cx="${r(rnd() * W)}" cy="${r(rnd() * H)}" r="${r(.8 + rnd() * 1.7)}" fill="#fff" opacity="${r(.15 + rnd() * .5)}"/>`).join('')
+  const rings = [[210, 118], [365, 210], [520, 300]]
+  const apps = [['PaperTrader', 'trading bots', 0, 200, 34, '#9CCB8D', 4], ['Orbit', 'deadlines', 0, 20, 30, '#B79CFF', 3], ['Clyde Exchange', 'stock exchange', 1, 305, 38, C.cyan, 5], ['Pocket Ledger', 'my money', 1, 60, 32, '#E3BC3F', 3], ['J.A.R.V.I.S.', 'AI agents', 2, 150, 36, C.signal, 5]]
+  const planets = apps.map(([name, what, ring, deg, size, col, crew], i) => { const a = deg * Math.PI / 180, x = X + rings[ring][0] * Math.cos(a), y = Y + rings[ring][1] * Math.sin(a), o = size + 20
+    return `<g transform="translate(${r(x)} ${r(y)})"><circle r="${o}" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="2"/><circle r="${size}" fill="${col}"/><path fill="#000" fill-opacity=".3" d="M0 ${-size}A${size} ${size} 0 0 1 0 ${size}A${size * 1.5} ${size * 1.5} 0 0 0 0 ${-size}Z"/>
+<g class="o" style="animation-duration:${9 + i * 2}s">${range(crew).map(k => { const t = k / crew * 2 * Math.PI; return `<circle cx="${r(o * Math.cos(t))}" cy="${r(o * Math.sin(t))}" r="6" fill="${C.vellum}"/>` }).join('')}</g>
+${text(serif, name, 44, i ? o + 16 : -o - 16 - serif.getAdvanceWidth(name, 44), 2, C.vellum)}${text(roman, what, 32, i ? o + 17 : -o - 16 - roman.getAdvanceWidth(what, 32), 38, C.parchment)}</g>` }).join('')
+  save('mothership', svg(W, H, 'Mothership. One Raspberry Pi runs PaperTrader, Orbit, Clyde Exchange, Pocket Ledger and J.A.R.V.I.S.', '.o{animation:o 10s linear infinite}@keyframes o{to{transform:rotate(360deg)}}.h{animation:h 1.8s ease-in-out infinite}@keyframes h{50%{transform:scale(1.12)}}', `<defs><radialGradient id="n" cx=".65" cy=".5" r=".7"><stop stop-color="#3a1650"/><stop offset="1" stop-color="#0E0B10"/></radialGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#n)"/>${stars}
+<g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2">${rings.map(([a, b]) => `<ellipse cx="${X}" cy="${Y}" rx="${a}" ry="${b}"/>`).join('')}</g>
+<g transform="translate(${X} ${Y})"><circle class="h" r="66" fill="${C.magenta}" fill-opacity=".3"/><rect x="-40" y="-40" width="80" height="80" rx="12" fill="${C.magenta}"/><path stroke="${C.magenta}" stroke-width="6" d="M-24-54V54M0-54V54M24-54V54M-54-24H54M-54 0H54M-54 24H54"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3d0a24"/>${text(mono, 'Pi', 32, -19, 11, C.vellum)}</g>${planets}
+${text(serif, 'Mothership', 116, 80, 170, C.vellum)}${['One Raspberry Pi runs', 'all of these. This is the', 'page that watches them.'].map((l, i) => text(roman, l, 46, 86, 250 + i * 56, C.vellum, 'opacity=".9"')).join('')}${text(mono, 'Python, FastAPI, React', 27, 86, 690, C.magenta)}</g>`))
+}
+banner()
