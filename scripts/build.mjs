@@ -79,7 +79,7 @@ function banner() {
   const rain = range(80).map(() => `M${r(rnd() * (W + 100))} ${r(rnd() * H)}l-7 30`).join('')
 
   const css = `.f{animation:f 9s steps(1) infinite}@keyframes f{0%,82%{opacity:.85}83%,95%{opacity:.08}}.b{animation:b 2.4s ease-in-out infinite}@keyframes b{50%{opacity:.15}}.q{animation:q 7s ease-in-out infinite}@keyframes q{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.72)}65%{transform:scaleX(1.18)}}.rain{animation:rain 1.5s linear infinite}@keyframes rain{to{transform:translate(-177px,${H}px)}}`
-  save('banner', svg(W, H, '55 bots work for me. Mannan Handa, Computing Science, University of Glasgow.', css, `<defs>
+  save('headline', svg(W, H, '55 bots work for me. Mannan Handa, Computing Science, University of Glasgow.', css, `<defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0E0B10"/><stop offset=".55" stop-color="#23123a"/><stop offset="1" stop-color="#7a2458"/></linearGradient>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2b1436"/><stop offset="1" stop-color="#0E0B10"/></linearGradient>
 <linearGradient id="shell" x2="1"><stop stop-color="#2f6f86"/><stop offset="1" stop-color="#151326"/></linearGradient>

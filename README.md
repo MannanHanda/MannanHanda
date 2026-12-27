@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="55 bots work for me. Mannan Handa, Computing Science, University of Glasgow. The Clyde at night, with the Armadillo, the university tower, the Hydro, the Finnieston Crane and the Clyde Arc.">
+<img src="assets/headline.svg" width="100%" alt="55 bots work for me. Mannan Handa, Computing Science, University of Glasgow. The Clyde at night, with the Armadillo, the university tower, the Hydro, the Finnieston Crane and the Clyde Arc.">
 
 I'm in second year at the University of Glasgow, and I want to start a company. For now I'm practising on one where all the staff are bots. There are 55 of them in seven departments, each with a name, a job and a manager. Their Chief of Staff is called Morgan, who only brings me the problems nobody else could fix.
 
