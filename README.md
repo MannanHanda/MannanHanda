@@ -1,10 +1,24 @@
-<img src="assets/banner.svg" width="100%" alt="Mannan Handa. Computing Science, University of Glasgow. The Clyde at night, with the Armadillo, the university tower, the Hydro, the Finnieston Crane and the Clyde Arc.">
+<img src="assets/banner.svg" width="100%" alt="55 bots work for me. Mannan Handa, Computing Science, University of Glasgow. The Clyde at night, with the Armadillo, the university tower, the Hydro, the Finnieston Crane and the Clyde Arc.">
 
-I'm in second year at the University of Glasgow, and I like building things I can watch run: a stock exchange full of bots, a trainer that catches me overrating myself, a laptop that deals me a card when it's time to work.
+I'm in second year at the University of Glasgow, and I want to start a company. For now I'm practising on one where all the staff are bots. There are 55 of them in seven departments, each with a name, a job and a manager. Their Chief of Staff is called Morgan, who only brings me the problems nobody else could fix.
 
-### On the Raspberry Pi
+### Meet the staff
 
-<img src="assets/mothership.svg" width="100%" alt="Mothership: one Raspberry Pi runs PaperTrader, Orbit, Clyde Exchange, Pocket Ledger and J.A.R.V.I.S., and this is the page that watches them. Python, FastAPI, React.">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/office-phone.svg">
+<img src="assets/office.svg" width="100%" alt="Mothership, drawn as an office tower at night with 55 lit windows, one for each bot. Operations has 10, Engineering 4, the Trading desk 16, Life admin 6, Finance 5, the Exchange floor 7, and Study and home 7.">
+</picture>
+
+**Mothership** (private) is the head office: it checks on every bot and app, and runs on a Raspberry Pi. Python, FastAPI, React.
+
+A few rules from the staff handbook:
+
+- Everyone reports to exactly one lead.
+- Every run ends with a one-line result, even when there was nothing to do.
+- If something fails, raise it. Don't hide it.
+- A failed job that trades, spends or sends anything is never rerun without me.
+
+### Where they work
 
 <p align="center">
 <a href="https://github.com/MannanHanda/clyde-exchange"><img src="assets/clyde-exchange.svg" width="410" alt="Clyde Exchange: a stock exchange simulator, where bots trade against each other all day. Java 21, Spring Boot, React."></a>
@@ -13,9 +27,14 @@ I'm in second year at the University of Glasgow, and I like building things I ca
 <img src="assets/jarvis.svg" width="410" alt="J.A.R.V.I.S. (private): a sci-fi dashboard with AI agents for study, research and coding. TypeScript, React, Node.">
 </p>
 
-**Pocket Ledger** (private) is the fifth: it reads my bank statements, files every transaction and flags anything unusual.
+- **LeftTokens** (private) is the engineering department. My AI allowance expires every week, so it spends what's left on improving my other projects, then hands me the changes to review.
+- **Pocket Ledger** (private) is finance. It reads my bank statements, files every transaction and flags anything unusual.
 
-### Everything else
+### How fast I build
+
+<img src="assets/timeline.svg" width="100%" alt="Timeline of 13 projects from 17 October to 27 December 2026, with a dot for each day that has commits. In order of first commit: Uniwise, Clyde Exchange, DSA Command Center, Neon Archive, SupeRR Selector, Smart DJ, PaperTrader, Mothership, Orbit, J.A.R.V.I.S., Pocket Ledger, Glasgow Case Files, Chess Hub.">
+
+I build with Claude Code, and I test what comes out. Clyde Exchange alone has [159 automated tests](https://github.com/MannanHanda/clyde-exchange/actions).
 
 <p align="center">
 <a href="https://github.com/MannanHanda/dsa-command-center"><img src="assets/dsa-command-center.svg" width="410" alt="DSA Command Center: tests whether you can solve problems you haven't seen, without help. TypeScript, React, Postgres."></a>
@@ -29,6 +48,10 @@ I'm in second year at the University of Glasgow, and I like building things I ca
 - [**SupeRR Selector**](https://github.com/MannanHanda/rr-superr-selector-) ranks IPL and T20I players by how they perform under pressure compared with their usual level. Python.
 - [**WhatsApp Chat Summariser**](https://github.com/MannanHanda/Whatsapp-Chat-Summariser) turns a messy chat export into clean JSON and summarises it. Python.
 - **The Chaos Switch** (private) is a joke dead man's switch built like a real app. Miss a check-in and it sends your confession to the group chat.
+
+### What could prove me wrong
+
+Building is the easy part, so the plan for Chess Hub has a stop sign in it: ten players, two weeks, no new features. If fewer than five of them come back in the second week, I have to ask why before I write any more code.
 
 ### Your move
 
@@ -47,4 +70,4 @@ If the bishop moves, then **2. Rxa7#**.
 
 </details>
 
-Find me on [LinkedIn](https://www.linkedin.com/in/mannan-handa).
+If you're starting something, or you back people who are, [message me on LinkedIn](https://www.linkedin.com/in/mannan-handa).

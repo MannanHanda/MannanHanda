@@ -16,7 +16,7 @@ const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647
 const range = n => [...Array(n).keys()]
 const text = (f, str, size, x, y, fill, extra = '') => `<path fill="${fill}" ${extra} d="${f.getPath(str, x, y, size).toPathData(1)}"/>`
 const line = (x1, y1, x2, y2) => `M${r(x1)} ${r(y1)}L${r(x2)} ${r(y2)}`
-const svg = (w, h, title, css, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title><style>${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${body}</svg>`
+const svg = (w, h, title, css, body) => { title = title.replace(/&/g, 'and'); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title><style>${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${body}</svg>` }
 const save = (name, s) => { fs.writeFileSync(`assets/${name}.svg`, s); console.log(name, (s.length / 1024).toFixed(0) + ' KB') }
 
 /* ---------- Banner: the Clyde at night, seen from the south bank ---------- */
@@ -79,7 +79,7 @@ function banner() {
   const rain = range(80).map(() => `M${r(rnd() * (W + 100))} ${r(rnd() * H)}l-7 30`).join('')
 
   const css = `.f{animation:f 9s steps(1) infinite}@keyframes f{0%,82%{opacity:.85}83%,95%{opacity:.08}}.b{animation:b 2.4s ease-in-out infinite}@keyframes b{50%{opacity:.15}}.q{animation:q 7s ease-in-out infinite}@keyframes q{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.72)}65%{transform:scaleX(1.18)}}.rain{animation:rain 1.5s linear infinite}@keyframes rain{to{transform:translate(-177px,${H}px)}}`
-  save('banner', svg(W, H, 'Mannan Handa. Computing Science, University of Glasgow.', css, `<defs>
+  save('banner', svg(W, H, '55 bots work for me. Mannan Handa, Computing Science, University of Glasgow.', css, `<defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0E0B10"/><stop offset=".55" stop-color="#23123a"/><stop offset="1" stop-color="#7a2458"/></linearGradient>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2b1436"/><stop offset="1" stop-color="#0E0B10"/></linearGradient>
 <linearGradient id="shell" x2="1"><stop stop-color="#2f6f86"/><stop offset="1" stop-color="#151326"/></linearGradient>
@@ -89,7 +89,7 @@ function banner() {
 <rect y="${Q}" width="${W}" height="${H - Q}" fill="url(#water)"/><g clip-path="url(#w)"><use href="#city" transform="translate(0 ${Q * 1.62}) scale(1 -.62)" opacity=".26"/></g>
 <path stroke="#0E0B10" stroke-opacity=".55" stroke-width="4" d="${ripples}"/>${book}<path fill="#0E0B10" d="M0 ${Q - 4}h${W}v8H0z"/>
 <g class="rain"><path stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/><path transform="translate(177 ${-H})" stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/></g>
-${text(serif, 'Mannan Handa', 160, 84, 190, C.vellum)}${text(roman, 'Computing Science, University of Glasgow', 47, 90, 262, C.vellum, 'opacity=".9"')}</g>`))
+${text(serif, '55 bots work for me.', 168, 78, 180, C.vellum)}${text(roman, 'Mannan Handa, University of Glasgow', 50, 88, 256, C.vellum, 'opacity=".9"')}</g>`))
 }
 
 /* ---------- Project cards ---------- */
@@ -210,19 +210,73 @@ card('smart-dj', { rank: '5', suit: 'diamond', colour: '#4FD8F0', title: 'Smart 
     const ease = t => Math.min(1, Math.max(0, (t - .3) / .4))
     return `<rect width="840" height="360" fill="#0b1a24"/><rect x="252" width="336" height="360" fill="#14303d"/>` + '<g transform="translate(0 6)">' + wave(150, c, t => 1 - ease(t)) + wave(268, C.magenta, ease) + '</g>' + `<path stroke="${C.vellum}" stroke-width="4" d="M420 34V340"/><circle cx="420" cy="34" r="9" fill="${C.vellum}"/>` } })
 
-/* ---------- Mothership: the apps on the Raspberry Pi, drawn like its own orbit map ---------- */
+/* ---------- The office: every bot in Mothership's org chart, at its own window ---------- */
+const staff = JSON.parse(fs.readFileSync('scripts/staff.json', 'utf8'))
+const dept = { mothership: C.magenta, papertrader: '#9CCB8D', orbit: '#B79CFF', lefttokens: '#FF8A5C', pocketledger: '#E3BC3F', clyde: C.cyan, jarvis: C.signal }
+const appName = { mothership: 'Mothership', papertrader: 'PaperTrader', orbit: 'Orbit', lefttokens: 'LeftTokens', pocketledger: 'Pocket Ledger', clyde: 'Clyde Exchange', jarvis: 'J.A.R.V.I.S.' }
+const letters = new Map() // one outline per letter, reused, which keeps the file small
+const nameplate = (str, size, cx, y) => { let x = cx - roman.getAdvanceWidth(str, size) / 2, prev
+  return '<g fill="' + C.vellum + '">' + [...str].map(ch => { const g = roman.charToGlyph(ch), id = 'l' + g.index; if (prev) x += roman.getKerningValue(prev, g) * size / roman.unitsPerEm; prev = g
+    letters.set(id, '<path id="' + id + '" d="' + g.getPath(0, 0, size).toPathData(1) + '"/>'); const out = '<use href="#' + id + '" x="' + r(x) + '" y="' + r(y) + '"/>'; x += g.advanceWidth * size / roman.unitsPerEm; return out }).join('') + '</g>' }
+
+function office(name, { W, floors, winH, label, nameSize, head, sign }) {
+  const rnd = seeded(55), pad = 56, gapY = 26, L = pad + 26, R = W - pad - 26
+  const rowH = winH + nameSize + 18
+  let y = head, body = '', count = 0
+  letters.clear()
+  const bot = (x, y, w, col) => { // one window, with whoever works there
+    count++
+    const cx = x + w / 2, base = y + winH, hw = 21 + rnd() * 8, hh = 17 + rnd() * 7, hy = base - 34 - hh, rx = [5, 11, hh][Math.floor(rnd() * 3)], kind = Math.floor(rnd() * 3), d = r(rnd() * 11), eye = r(hw * .42)
+    const top = kind === 0 ? '<path stroke="#0E0B10" stroke-width="4" d="M' + r(cx) + ' ' + r(hy - hh) + 'v-12"/><circle cx="' + r(cx) + '" cy="' + r(hy - hh - 14) + '" r="5" fill="' + C.vellum + '"/>'
+      : kind === 1 ? '<path fill="#0E0B10" d="M' + r(cx - hw - 7) + ' ' + r(hy - 8) + 'h' + r(hw * 2 + 14) + 'v16h' + r(-hw * 2 - 14) + 'z"/>'
+      : '<path stroke="#0E0B10" stroke-width="4" d="M' + r(cx - hw * .5) + ' ' + r(hy - hh + 2) + 'l-6-13M' + r(cx + hw * .5) + ' ' + r(hy - hh + 2) + 'l6-13"/>'
+    return '<g><rect x="' + r(x) + '" y="' + y + '" width="' + r(w) + '" height="' + winH + '" rx="5" fill="' + col + '"/><rect x="' + r(x) + '" y="' + y + '" width="' + r(w) + '" height="' + winH + '" rx="5" fill="url(#v)"/><rect class="d" style="animation-delay:-' + d + 's;animation-duration:' + r(9 + rnd() * 9) + 's" x="' + r(x) + '" y="' + y + '" width="' + r(w) + '" height="' + winH + '" rx="5" fill="#0E0B10" opacity=".12"/>'
+      + top + '<rect x="' + r(cx - hw) + '" y="' + r(hy - hh) + '" width="' + r(hw * 2) + '" height="' + r(hh * 2) + '" rx="' + r(rx) + '" fill="#0E0B10"/><path fill="#0E0B10" d="M' + r(cx - hw - 8) + ' ' + base + 'v-16q0-13 13-13h' + r(hw * 2 - 10) + 'q13 0 13 13v16z"/>'
+      + '<g class="e" style="transform-origin:0 ' + r(hy) + 'px;animation-delay:-' + d + 's" fill="' + C.vellum + '"><circle cx="' + r(cx - eye) + '" cy="' + r(hy) + '" r="4.5"/><circle cx="' + r(cx + eye) + '" cy="' + r(hy) + '" r="4.5"/></g></g>'
+  }
+  for (const floor of floors) {
+    const rows = floor.rows || 1, cells = floor.apps.map(a => staff.find(d => d.app === a)), perRow = Math.ceil(cells.reduce((n, d) => n + d.staff.length, 0) / rows)
+    const split = 40 * (cells.length - 1), cw = (R - L - split) / perRow
+    let x = L
+    for (const d of cells) {
+      body += text(serif, d.name, label, x + 5, y + label * .8, C.vellum) + text(roman, appName[d.app], label * .74, x + 5 + serif.getAdvanceWidth(d.name + '  ', label), y + label * .8, dept[d.app])
+      const across = Math.min(perRow, d.staff.length)
+      d.staff.forEach((who, i) => { const px = x + (i % across) * cw, py = y + label + 12 + Math.floor(i / across) * rowH
+        body += bot(px + 5, py, cw - 10, dept[d.app]) + nameplate(who, nameSize, px + cw / 2, py + winH + nameSize * .95) })
+      x += across * cw + 40
+    }
+    y += label + 12 + rows * rowH + gapY
+    body += '<path fill="#0E0B10" d="M' + pad + ' ' + (y - gapY + 8) + 'H' + (W - pad) + 'v5H' + pad + 'z"/>'
+  }
+  if (count !== 55) throw Error(count + ' windows drawn, expected 55')
+  const H = Math.round(y + 40), roof = head - 34
+  const stars = range(90).map(() => '<circle cx="' + r(rnd() * W) + '" cy="' + r(rnd() * roof) + '" r="' + r(.8 + rnd() * 1.6) + '" fill="#fff" opacity="' + r(.2 + rnd() * .5) + '"/>').join('')
+  const signW = serif.getAdvanceWidth('Mothership', sign), sx = W - pad - 60 - signW, sy = roof - 14 - sign * .3
+  save(name, svg(W, H, 'Mothership: an office tower at night with 55 lit windows, one for each bot. ' + staff.map(d => d.name + ', ' + d.staff.length).join('. ') + '.',
+    '.d{animation:d 12s steps(1) infinite}@keyframes d{0%{opacity:.12}78%{opacity:.6}84%{opacity:.12}88%{opacity:.6}96%{opacity:.12}}.e{animation:e 5s linear infinite}@keyframes e{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.g{animation:g 7s linear infinite}@keyframes g{0%,90%,94%,100%{opacity:1}92%{opacity:.35}}',
+    '<defs>' + [...letters.values()].join('') + '<linearGradient id="s" x2="0" y2="1"><stop stop-color="#0E0B10"/><stop offset="1" stop-color="#4a1a4c"/></linearGradient><linearGradient id="v" x2="0" y2="1"><stop stop-color="#0E0B10" stop-opacity=".78"/><stop offset=".55" stop-color="#0E0B10" stop-opacity=".3"/><stop offset="1" stop-color="#0E0B10" stop-opacity=".05"/></linearGradient><clipPath id="c"><rect width="' + W + '" height="' + H + '" rx="28"/></clipPath></defs><g clip-path="url(#c)"><rect width="' + W + '" height="' + H + '" fill="url(#s)"/>' + stars
+    + '<path fill="#1C1518" d="M' + pad + ' ' + H + 'V' + roof + 'H' + (W - pad) + 'V' + H + 'z"/><path fill="#2A2024" d="M' + (pad - 14) + ' ' + (roof - 12) + 'H' + (W - pad + 14) + 'v16H' + (pad - 14) + 'z"/>'
+    + '<path stroke="#6b5560" stroke-width="5" d="' + range(6).map(i => 'M' + r(sx + 14 + i * (signW - 28) / 5) + ' ' + (roof - 12) + 'V' + (sy + 8)).join('') + '"/>'
+    + '<g class="g">' + text(serif, 'Mothership', sign, sx, sy, 'none', 'stroke="' + C.magenta + '" stroke-width="16" stroke-opacity=".28" stroke-linejoin="round"') + text(serif, 'Mothership', sign, sx, sy, '#FFD3E4') + '</g>'
+    + body + '<path fill="#0E0B10" d="M0 ' + (H - 14) + 'h' + W + 'v14H0z"/></g>'))
+}
+office('office', { W: 1680, head: 262, winH: 122, label: 40, nameSize: 31, sign: 150, floors: [{ apps: ['mothership', 'lefttokens'] }, { apps: ['papertrader'] }, { apps: ['orbit', 'pocketledger'] }, { apps: ['clyde', 'jarvis'] }] })
+office('office-phone', { W: 1000, head: 236, winH: 112, label: 44, nameSize: 34, sign: 132, floors: [{ apps: ['mothership'], rows: 2 }, { apps: ['papertrader'], rows: 3 }, { apps: ['orbit'] }, { apps: ['pocketledger'] }, { apps: ['lefttokens'] }, { apps: ['clyde'] }, { apps: ['jarvis'] }] })
+
+/* ---------- Timeline: my commits per day, from each project's git history ---------- */
 {
-  const W = 1680, H = 760, X = 1090, Y = 380, rnd = seeded(77)
-  const stars = range(120).map(() => `<circle cx="${r(rnd() * W)}" cy="${r(rnd() * H)}" r="${r(.8 + rnd() * 1.7)}" fill="#fff" opacity="${r(.15 + rnd() * .5)}"/>`).join('')
-  const rings = [[210, 118], [365, 210], [520, 300]]
-  const apps = [['PaperTrader', 'trading bots', 0, 200, 34, '#9CCB8D', 4], ['Orbit', 'deadlines', 0, 20, 30, '#B79CFF', 3], ['Clyde Exchange', 'stock exchange', 1, 305, 38, C.cyan, 5], ['Pocket Ledger', 'my money', 1, 60, 32, '#E3BC3F', 3], ['J.A.R.V.I.S.', 'AI agents', 2, 150, 36, C.signal, 5]]
-  const planets = apps.map(([name, what, ring, deg, size, col, crew], i) => { const a = deg * Math.PI / 180, x = X + rings[ring][0] * Math.cos(a), y = Y + rings[ring][1] * Math.sin(a), o = size + 20
-    return `<g transform="translate(${r(x)} ${r(y)})"><circle r="${o}" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="2"/><circle r="${size}" fill="${col}"/><path fill="#000" fill-opacity=".3" d="M0 ${-size}A${size} ${size} 0 0 1 0 ${size}A${size * 1.5} ${size * 1.5} 0 0 0 0 ${-size}Z"/>
-<g class="o" style="animation-duration:${9 + i * 2}s">${range(crew).map(k => { const t = k / crew * 2 * Math.PI; return `<circle cx="${r(o * Math.cos(t))}" cy="${r(o * Math.sin(t))}" r="6" fill="${C.vellum}"/>` }).join('')}</g>
-${text(serif, name, 44, i ? o + 16 : -o - 16 - serif.getAdvanceWidth(name, 44), 2, C.vellum)}${text(roman, what, 32, i ? o + 17 : -o - 16 - roman.getAdvanceWidth(what, 32), 38, C.parchment)}</g>` }).join('')
-  save('mothership', svg(W, H, 'Mothership. One Raspberry Pi runs PaperTrader, Orbit, Clyde Exchange, Pocket Ledger and J.A.R.V.I.S.', '.o{animation:o 10s linear infinite}@keyframes o{to{transform:rotate(360deg)}}.h{animation:h 1.8s ease-in-out infinite}@keyframes h{50%{transform:scale(1.12)}}', `<defs><radialGradient id="n" cx=".65" cy=".5" r=".7"><stop stop-color="#3a1650"/><stop offset="1" stop-color="#0E0B10"/></radialGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#n)"/>${stars}
-<g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2">${rings.map(([a, b]) => `<ellipse cx="${X}" cy="${Y}" rx="${a}" ry="${b}"/>`).join('')}</g>
-<g transform="translate(${X} ${Y})"><circle class="h" r="66" fill="${C.magenta}" fill-opacity=".3"/><rect x="-40" y="-40" width="80" height="80" rx="12" fill="${C.magenta}"/><path stroke="${C.magenta}" stroke-width="6" d="M-24-54V54M0-54V54M24-54V54M-54-24H54M-54 0H54M-54 24H54"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3d0a24"/>${text(mono, 'Pi', 32, -19, 11, C.vellum)}</g>${planets}
-${text(serif, 'Mothership', 116, 80, 170, C.vellum)}${['One Raspberry Pi runs', 'all of these. This is the', 'page that watches them.'].map((l, i) => text(roman, l, 46, 86, 250 + i * 56, C.vellum, 'opacity=".9"')).join('')}${text(mono, 'Python, FastAPI, React', 27, 86, 690, C.magenta)}</g>`))
+  const projects = JSON.parse(fs.readFileSync('scripts/commits.json', 'utf8'))
+  const day = d => Date.parse(d) / 864e5, start = day('2026-10-17'), end = day('2026-12-27')
+  const W = 1200, X0 = 404, X1 = 1146, T = 158, step = 54, B = T + projects.length * step, H = B + 74
+  const x = d => X0 + (day(d) - start) / (end - start) * (X1 - X0), size = n => 6 + Math.sqrt(n) * 2
+  const months = [['2026-11-01', 'November'], ['2026-12-01', 'December']]
+  const grid = months.map(([d, n]) => '<path stroke="#fff" stroke-opacity=".16" stroke-width="2" d="M' + r(x(d)) + ' ' + (T - 20) + 'V' + (B + 4) + '"/>' + text(roman, n, 32, x(d) + 8, B + 38, C.parchment)).join('') + text(roman, 'October', 32, X0 - 8, B + 38, C.parchment)
+  const rows = projects.map((p, i) => { const y = T + i * step + 14, days = Object.entries(p.days).sort(), xs = days.map(([d]) => x(d))
+    return text(roman, p.name, 34, 48, y + 11, C.vellum) + '<path stroke="' + C.cyan + '" stroke-opacity=".35" stroke-width="3" d="M' + r(xs[0]) + ' ' + y + 'H' + r(xs.at(-1)) + '"/>'
+      + days.map(([, n], k) => [n, k]).sort((a, b) => b[0] - a[0]).map(([n, k]) => '<circle cx="' + r(xs[k]) + '" cy="' + y + '" r="' + r(size(n)) + '" fill="' + C.cyan + '" stroke="' + C.ink + '" stroke-width="2.5"/>').join('') }).join('')
+  const most = Math.max(...projects.flatMap(p => Object.values(p.days)))
+  const key = '<g fill="' + C.cyan + '"><circle cx="790" cy="82" r="' + r(size(1)) + '"/><circle cx="958" cy="82" r="' + r(size(most)) + '"/></g>' + text(roman, '1 commit', 30, 808, 92, C.parchment) + text(roman, most + ' in a day', 30, 986, 92, C.parchment)
+  save('timeline', svg(W, H, projects.length + ' projects from 17 October to 27 December 2026. Each dot is a day with commits; bigger dots mean more commits. In order of first commit: ' + projects.map(p => p.name).join(', ') + '.', '',
+    '<rect width="' + W + '" height="' + H + '" rx="24" fill="' + C.ink + '"/>' + text(serif, 'Thirteen projects, ten weeks', 60, 46, 96, C.vellum) + key + grid + rows))
 }
 banner()

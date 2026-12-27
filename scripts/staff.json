@@ -1,0 +1,99 @@
+[
+ {
+  "app": "mothership",
+  "name": "Operations",
+  "staff": [
+   "Morgan",
+   "Vera",
+   "Kai",
+   "Remy",
+   "Argus",
+   "Nova",
+   "Echo",
+   "Dock",
+   "Quill",
+   "Skye"
+  ]
+ },
+ {
+  "app": "papertrader",
+  "name": "Trading desk",
+  "staff": [
+   "Sterling",
+   "Iris",
+   "Tick",
+   "Atlas",
+   "Flash",
+   "Sage",
+   "Sift",
+   "Euler",
+   "Mason",
+   "Dash",
+   "Hawk",
+   "Piper",
+   "Rex",
+   "Penny",
+   "Audrey",
+   "Reece"
+  ]
+ },
+ {
+  "app": "orbit",
+  "name": "Life admin",
+  "staff": [
+   "Celeste",
+   "Milo",
+   "Posy",
+   "Libby",
+   "Cal",
+   "Tess"
+  ]
+ },
+ {
+  "app": "lefttokens",
+  "name": "Engineering",
+  "staff": [
+   "Max",
+   "Miles",
+   "Rig",
+   "Dusty"
+  ]
+ },
+ {
+  "app": "pocketledger",
+  "name": "Finance",
+  "staff": [
+   "Nell",
+   "Faye",
+   "Otto",
+   "Paige",
+   "Bill"
+  ]
+ },
+ {
+  "app": "clyde",
+  "name": "Exchange floor",
+  "staff": [
+   "Clyde",
+   "Mark",
+   "Buzz",
+   "Warren",
+   "Moe",
+   "Ines",
+   "Savi"
+  ]
+ },
+ {
+  "app": "jarvis",
+  "name": "Study & home",
+  "staff": [
+   "Jarvis",
+   "Minerva",
+   "Watson",
+   "Hestia",
+   "Turing",
+   "Dee",
+   "Volt"
+  ]
+ }
+]
