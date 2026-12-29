@@ -79,7 +79,7 @@ function banner() {
   const rain = range(80).map(() => `M${r(rnd() * (W + 100))} ${r(rnd() * H)}l-7 30`).join('')
 
   const css = `.f{animation:f 9s steps(1) infinite}@keyframes f{0%,82%{opacity:.85}83%,95%{opacity:.08}}.b{animation:b 2.4s ease-in-out infinite}@keyframes b{50%{opacity:.15}}.q{animation:q 7s ease-in-out infinite}@keyframes q{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.72)}65%{transform:scaleX(1.18)}}.rain{animation:rain 1.5s linear infinite}@keyframes rain{to{transform:translate(-177px,${H}px)}}`
-  save('headline', svg(W, H, '55 bots work for me. Mannan Handa, Computing Science, University of Glasgow.', css, `<defs>
+  save('clyde-at-night', svg(W, H, 'The details are the fun part. Mannan Handa, Computing Science, University of Glasgow.', css, `<defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0E0B10"/><stop offset=".55" stop-color="#23123a"/><stop offset="1" stop-color="#7a2458"/></linearGradient>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2b1436"/><stop offset="1" stop-color="#0E0B10"/></linearGradient>
 <linearGradient id="shell" x2="1"><stop stop-color="#2f6f86"/><stop offset="1" stop-color="#151326"/></linearGradient>
@@ -89,7 +89,7 @@ function banner() {
 <rect y="${Q}" width="${W}" height="${H - Q}" fill="url(#water)"/><g clip-path="url(#w)"><use href="#city" transform="translate(0 ${Q * 1.62}) scale(1 -.62)" opacity=".26"/></g>
 <path stroke="#0E0B10" stroke-opacity=".55" stroke-width="4" d="${ripples}"/>${book}<path fill="#0E0B10" d="M0 ${Q - 4}h${W}v8H0z"/>
 <g class="rain"><path stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/><path transform="translate(177 ${-H})" stroke="#cfe9ff" stroke-opacity=".2" stroke-width="2" d="${rain}"/></g>
-${text(serif, '55 bots work for me.', 168, 78, 180, C.vellum)}${text(roman, 'Mannan Handa, University of Glasgow', 50, 88, 256, C.vellum, 'opacity=".9"')}</g>`))
+${text(serif, 'The details are the fun part.', 138, 80, 166, C.vellum)}${text(roman, 'Mannan Handa, University of Glasgow', 50, 88, 256, C.vellum, 'opacity=".9"')}</g>`))
 }
 
 /* ---------- Project cards ---------- */
@@ -198,7 +198,7 @@ card('glasgow-case-files', { rank: '7', suit: 'spade', colour: '#FF8A5C', title:
       out += poly([iso(x + a, y + b), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#4a2433') + poly([iso(x + b, y + a), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + b, y + a, h)], '#321826') + poly([iso(x + a, y + a, h), iso(x + b, y + a, h), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#75394a') }
     return '<rect width="840" height="360" fill="#1d0f18"/>' + out + pins } })
 
-card('chess-hub', { rank: '6', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node', closed: true,
+card('chess-hub', { rank: '6', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node',
   css: '.m{stroke-dasharray:16 14;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-30}}',
   art: c => { const S = 120, man = (k, x, y, w) => `<path transform="translate(${x * S + 4} ${y * S + 2}) scale(1.4)" fill="${w ? '#FFF8E8' : '#120c1c'}" stroke="${w ? '#120c1c' : '#cbb8ff'}" stroke-width="2.2" stroke-linejoin="round" d="${piece[k]}"/>`
     return '<rect width="840" height="360" fill="#3a2b63"/>' + range(21).map(i => (i % 7 + Math.floor(i / 7)) % 2 ? '' : `<rect x="${i % 7 * S}" y="${Math.floor(i / 7) * S}" width="${S}" height="${S}" fill="#241a40"/>`).join('')
@@ -209,6 +209,15 @@ card('smart-dj', { rank: '5', suit: 'diamond', colour: '#4FD8F0', title: 'Smart 
   art: c => { const rnd = seeded(5), wave = (y, col, gain) => range(52).map(i => { if (i < 6 && y < 200) return ''; const h = Math.max(5, (14 + rnd() * 92) * gain(i / 51)); return `<rect class="w" style="transform-origin:0 ${y}px;animation-delay:-${r(rnd() * 2)}s" x="${8 + i * 16}" y="${r(y - h / 2)}" width="9" height="${r(h)}" rx="4.5" fill="${col}"/>` }).join('')
     const ease = t => Math.min(1, Math.max(0, (t - .3) / .4))
     return `<rect width="840" height="360" fill="#0b1a24"/><rect x="252" width="336" height="360" fill="#14303d"/>` + '<g transform="translate(0 6)">' + wave(150, c, t => 1 - ease(t)) + wave(268, C.magenta, ease) + '</g>' + `<path stroke="${C.vellum}" stroke-width="4" d="M420 34V340"/><circle cx="420" cy="34" r="9" fill="${C.vellum}"/>` } })
+
+card('superr-selector', { rank: '4', suit: 'heart', colour: '#FF8DBB', title: 'SupeRR Selector', lines: ['Which cricketers get better when', 'the match is on the line?'], stack: 'Python, statistics',
+  css: '.h{animation:h 3.2s ease-in-out infinite}@keyframes h{50%{opacity:.15}}',
+  art: c => { // a chase, ball by ball: the line is the chance of winning, and the balls that swing it most are lit
+    const rnd = seeded(17), n = 60, x = i => 130 + i * 11.6, y = v => 320 - v * 270
+    let v = .5; const pts = range(n).map(i => { const swing = (rnd() - .48) * (i > 38 ? .3 : .1); v = Math.min(.93, Math.max(.1, v + swing)); return [x(i), y(v), Math.abs(swing)] })
+    const lit = [...pts.keys()].slice(1).sort((a, b) => pts[b][2] - pts[a][2]).slice(0, 9)
+    return '<rect width="840" height="360" fill="#240f1c"/><path stroke="#fff" stroke-opacity=".07" stroke-width="2" d="' + range(10).map(i => 'M' + r(x(i * 6)) + ' 30V338').join('') + '"/><path stroke="' + C.vellum + '" stroke-opacity=".4" stroke-width="3" stroke-dasharray="4 9" d="M130 ' + y(.5) + 'H826"/><path fill="none" stroke="' + c + '" stroke-width="5" stroke-linejoin="round" d="M' + pts.map(p => r(p[0]) + ' ' + r(p[1])).join('L') + '"/>'
+      + lit.map((i, k) => '<circle class="h" style="animation-delay:-' + r(k * .4) + 's" cx="' + r(pts[i][0]) + '" cy="' + r(pts[i][1]) + '" r="18" fill="' + C.signal + '" opacity=".45"/><circle cx="' + r(pts[i][0]) + '" cy="' + r(pts[i][1]) + '" r="9" fill="' + C.vellum + '" stroke="' + C.signal + '" stroke-width="4"/>').join('') } })
 
 /* ---------- The office: every bot in Mothership's org chart, at its own window ---------- */
 const staff = JSON.parse(fs.readFileSync('scripts/staff.json', 'utf8'))
