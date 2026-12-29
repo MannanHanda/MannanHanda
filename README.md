@@ -60,7 +60,7 @@ My favourite rules from the staff handbook:
 ### Now: real people
 
 <p align="center">
-<a href="https://chess.oddgambit.dev"><img src="assets/chess-hub.svg" width="410" alt="Chess Hub: ask about your chess and it answers with boards and charts. Maps real clubs too. TypeScript, React, Node."></a>
+<a href="https://chess.oddgambit.dev"><img src="assets/chess-hub-live.svg" width="410" alt="Chess Hub: ask about your chess and it answers with boards and charts. Maps real clubs too. TypeScript, React, Node."></a>
 </p>
 
 [Chess Hub](https://chess.oddgambit.dev) went live on 28 December, and [the code is public](https://github.com/MannanHanda/chess-hub).

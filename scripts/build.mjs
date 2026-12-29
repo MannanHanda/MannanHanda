@@ -198,7 +198,7 @@ card('glasgow-case-files', { rank: '7', suit: 'spade', colour: '#FF8A5C', title:
       out += poly([iso(x + a, y + b), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#4a2433') + poly([iso(x + b, y + a), iso(x + b, y + b), iso(x + b, y + b, h), iso(x + b, y + a, h)], '#321826') + poly([iso(x + a, y + a, h), iso(x + b, y + a, h), iso(x + b, y + b, h), iso(x + a, y + b, h)], '#75394a') }
     return '<rect width="840" height="360" fill="#1d0f18"/>' + out + pins } })
 
-card('chess-hub', { rank: '6', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node',
+card('chess-hub-live', { rank: '6', suit: 'club', colour: '#B79CFF', title: 'Chess Hub', lines: ['Ask about your chess and it answers with', 'boards and charts. Maps real clubs too.'], stack: 'TypeScript, React, Node',
   css: '.m{stroke-dasharray:16 14;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-30}}',
   art: c => { const S = 120, man = (k, x, y, w) => `<path transform="translate(${x * S + 4} ${y * S + 2}) scale(1.4)" fill="${w ? '#FFF8E8' : '#120c1c'}" stroke="${w ? '#120c1c' : '#cbb8ff'}" stroke-width="2.2" stroke-linejoin="round" d="${piece[k]}"/>`
     return '<rect width="840" height="360" fill="#3a2b63"/>' + range(21).map(i => (i % 7 + Math.floor(i / 7)) % 2 ? '' : `<rect x="${i % 7 * S}" y="${Math.floor(i / 7) * S}" width="${S}" height="${S}" fill="#241a40"/>`).join('')
